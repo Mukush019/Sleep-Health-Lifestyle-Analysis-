@@ -143,7 +143,7 @@ The analysis was carried out in Power BI using DAX measures and an interactive r
 
 ### Thresholds and Definitions
 
-**Table 4: Thresholds Used in the Analysis**
+**Table 5: Thresholds Used in the Analysis**
 |:--------|
 
 | Concept | Definition | Source |
@@ -158,7 +158,7 @@ Analyst-defined thresholds are not clinical standards. They were chosen from the
 
 ### Key Measures
 
-**Table 5: Main DAX Measures**
+**Table 6: Main DAX Measures**
 |:--------|
 
 | Measure | Purpose |
@@ -186,10 +186,255 @@ Because a boolean filter inside `CALCULATE` replaces a slicer on the same column
 
 ## Results 
 
+### Page 1: Overview Page
+
+<img width="1500" height="850" alt="Overview" src="https://github.com/user-attachments/assets/bb6a2102-da6f-432a-b7f1-7fed04782b52" />
+
+
+The Overview page summarises **sleep health** across all **374 participants**. The findings below describe associations in this dataset and do not establish cause.
+
+### Headline Findings
+
+**Table 7: Summary of Key Results**
+
+| Area | Result |
+|:-----|:-------|
+| Sleep duration | Average 7.13 hours; 41.44% sleep under 7 hours |
+| Sleep quality | Average 7.31 out of 10; 68.72% rate 7 or more |
+| Stress | Average 5.39 out of 10; 32.09% report 7 or more |
+| Sleep disorders | 41.44% have a disorder (20.86% Sleep Apnea, 20.59% Insomnia) |
+| BMI | Disorder rate rises from 7.41% (normal weight) to 87.16% (overweight) and 100% (obese) |
+| Stress and quality | Strong negative correlation (r = -0.90) |
+| Age | Disorder rate is 14% under 40 and 62% at 40 and over |
+| Occupation | Ranges from 94.12% (Salesperson) to 9.52% (Engineer) |
+
+### 1. Sleep Duration and Quality
+
+- Participants sleep **7.13 hours** on average. **58.56%** sleep 7 hours or more and **41.44%** sleep less.
+- Average sleep quality is **7.31 out of 10**. **68.72%** report good quality (7 or more) and **31.28%** report poor quality (below 7).
+- *Supporting analysis:* Among people sleeping under 7 hours, about 70% have a sleep disorder, compared with 21% of those sleeping 7 hours or more.
+
+### 2. Prevalence of Sleep Disorders
+
+- **58.56%** of participants have no sleep disorder.
+- **41.44%** have one, split almost evenly between **Sleep Apnea (20.86%)** and **Insomnia (20.59%)**.
+
+### 3. BMI and Sleep Disorders
+
+<img width="570" height="285" alt="BMI category and sleep disorders" src="https://github.com/user-attachments/assets/69635461-3d2b-4119-b69e-e5a5f5395007" />
+
+The strongest pattern in the dataset is between BMI category and sleep disorders.
+
+**Table 8: Sleep Disorder Type by BMI Category**
+
+| BMI Category | People | No Disorder | Sleep Apnea | Insomnia |
+|:-------------|-------:|------------:|------------:|---------:|
+| Normal Weight | 216 | 92.59% | | |
+| Overweight | 148 | 12.84% | 43.92% | 43.24% |
+| Obese | 10 | 0.00% | 60.00% | 40.00% |
+
+- **92.59%** of normal-weight people have no disorder, which means only **7.41%** do.
+- **87.16%** of overweight people and **100%** of obese people have a disorder.
+- Sleep Apnea is the most common disorder among obese participants (60%).
+- Only 10 participants are obese, so the obese figures should be read cautiously.
+
+### 4. Stress and Sleep Quality
+
+<img width="570" height="286" alt="Stress and Sleep Quality" src="https://github.com/user-attachments/assets/a3bd15fd-d565-420b-8298-1e23825f6c32" />
+
+- Average stress is **5.39 out of 10**, and **32.09%** of participants report high stress (7 or more).
+- Stress and sleep quality have a **strong negative correlation (r = -0.90)**: the higher the stress, the lower the sleep quality.
+- *Supporting analysis:* average sleep quality falls from about 9.0 at stress level 3 to about 5.9 at stress level 8.
+- Points on the scatter plot are coloured by disorder type, so the distribution of Insomnia, Sleep Apnea, and no disorder can be seen across the stress and quality range.
+
+### 5. Age
+
+<img width="570" height="330" alt="Sleep Disorder Rate by Age Group" src="https://github.com/user-attachments/assets/720e5167-a84c-49cb-966f-9d6ea7fc91eb" />
+
+**Table 9: Sleep Disorder Rate by Age Group**
+
+| Age Group | People | % with Sleep Disorder |
+|:----------|-------:|----------------------:|
+| 20-29 | 19 | 36.84% |
+| 30-39 | 142 | 10.56% |
+| 40-49 | 117 | 64.10% |
+| 50-60 | 96 | 60.42% |
+
+- The disorder rate is **low at 30 to 39 (10.56%)** and **high from 40 onwards (about 60% to 64%)**.
+- The 20 to 29 group has only 19 people, so its rate is less reliable.
+- *Supporting analysis:* among normal-weight people, the rate is about 7% at any age, so the higher rate after 40 largely reflects body weight. The share of overweight or obese people rises from about 9% at 30 to 39 to about 68% at 40 to 49.
+
+### 6. Occupation
+
+<img width="570" height="325" alt="Sleep Disorder Rate by Occupation" src="https://github.com/user-attachments/assets/7fdc754f-3228-418c-8ccf-ac71c6f719df" />
+
+**Table 10: Sleep Disorder Rate by Occupation**
+
+| Occupation | People | % with Sleep Disorder |
+|:-----------|-------:|----------------------:|
+| Salesperson | 34 | 94.12% |
+| Nurse | 73 | 87.67% |
+| Teacher | 40 | 77.50% |
+| Others* | 9 | 33.33% |
+| Accountant | 37 | 18.92% |
+| Lawyer | 47 | 10.64% |
+| Doctor | 71 | 9.86% |
+| Engineer | 63 | 9.52% |
+
+\*Others - combines Manager, Scientist, and Software Engineer, each with fewer than 5 people.
+
+- Three occupations stand out: **Salesperson (94.12%), Nurse (87.67%), and Teacher (77.50%)**.
+- Engineers, doctors, and lawyers have the lowest rates, all around 10%.
+- The disorder type differs by occupation: most nurses with a disorder have Sleep Apnea, while most salespeople and teachers with a disorder have Insomnia.
+
+### Interpretation
+
+- **Body weight** is the clearest marker of sleep disorders, especially Sleep Apnea.
+- **Stress** is the clearest marker of lower sleep quality.
+- The occupations with the highest disorder rates are also those with the highest share of overweight participants, which is consistent with the BMI finding.
+
+### Notes on Interpretation
+
+- These are **associations**, not causes. Occupation, age, and BMI overlap in this sample.
+- Some groups are small (Others, obese, ages 20 to 29), so their percentages are less reliable.
+- The dataset contains many repeated records and narrow value ranges, so results describe this sample and may not generalise (see **Limitations**).
 ## Recomendation
 
+### Page 1: Overview Page
+
+The recommendations below follow from the Overview findings. They are based on associations in a small sample and are intended to guide screening, programme design, and further analysis. They are not medical advice, and individuals with sleep concerns should consult a healthcare professional.
+
+### Summary of Recommendations
+
+**Table 11: Recommendations, Evidence, and Target Groups**
+
+| Priority | Recommendation | Evidence from the dashboard | Target group |
+|:--------:|:---------------|:----------------------------|:-------------|
+| 1 | Prioritise sleep apnea screening for people who are overweight or obese | 87.16% of overweight and 100% of obese participants have a sleep disorder, against 7.41% of normal-weight participants | Overweight and obese individuals |
+| 2 | Introduce stress management support | Stress and sleep quality correlate strongly (r = -0.90); 32.09% report high stress | High-stress groups, especially sales roles |
+| 3 | Run occupation-specific sleep health programmes | Salesperson (94.12%), Nurse (87.67%), and Teacher (77.50%) have the highest disorder rates | Sales, nursing, and teaching staff |
+| 4 | Encourage at least 7 hours of sleep | 41.44% of participants sleep under 7 hours | All participants, especially short sleepers |
+| 5 | Begin routine sleep health checks from age 40 | Disorder rate is about 60% to 64% from age 40, against 10.56% at 30 to 39 | People aged 40 and over |
+| 6 | Track the dashboard KPIs regularly | The dashboard summarises duration, quality, stress, and disorder rates | Programme owners and analysts |
+
+### 1. Prioritise Screening Linked to Body Weight
+
+BMI category shows the strongest association with sleep disorders in the dataset.
+
+- Offer **sleep apnea screening** to people who are overweight or obese, since Sleep Apnea is the most common disorder among obese participants (60%) and a large share of overweight participants.
+- Combine screening with **weight management support**, as weight appears to be the main factor behind the higher disorder rates in the older age groups.
+- Use BMI as a first-level indicator for deciding who to refer, since it is simple to measure.
+
+### 2. Address Stress to Improve Sleep Quality
+
+Stress is the factor most closely linked to lower sleep quality.
+
+- Provide **stress management resources**, such as workload review, relaxation training, and access to counselling.
+- Give priority to **high-stress groups**. About one third of participants report high stress (7 or more out of 10).
+- For people with **Insomnia**, encourage evidence-based approaches such as cognitive behavioural therapy for insomnia, delivered through a professional.
+
+### 3. Target Occupations with the Highest Disorder Rates
+
+The rate of sleep disorders varies widely by occupation, so programmes should be targeted instead of general.
+
+| Occupation | Main disorder type | Suggested focus |
+|:-----------|:-------------------|:----------------|
+| Nurse | Mostly Sleep Apnea | Apnea screening and weight health support, review of shift patterns |
+| Salesperson | Mostly Insomnia | Stress management, workload and target pressure, sleep habits |
+| Teacher | Mostly Insomnia | Stress management and sleep habits |
+
+- Engineers, doctors, and lawyers show low rates (about 10%). They need only general awareness, unless other data suggests otherwise.
+- Share findings with employers or programme managers in the highest-rate occupations.
+
+### 4. Promote Adequate Sleep Duration
+
+- Encourage adults to aim for **at least 7 hours** of sleep, since 41.44% of participants fall short.
+- Combine this with sleep hygiene guidance, such as regular sleep times and limiting screens before bed.
+- Prioritise short sleepers, who also show a higher share of sleep disorders (supporting analysis).
+
+### 5. Start Sleep Health Checks from Age 40
+
+- The disorder rate rises sharply from age 40, so **routine sleep checks from 40** are a sensible threshold.
+- Because body weight explains much of the age difference, pair these checks with weight and cardiovascular screening.
+- Younger adults with a high BMI or high stress should not wait until 40.
+
+### 6. Monitor with the Dashboard
+
+Track these indicators over time, and compare them after any intervention:
+
+| Indicator | Current value | Direction to aim for |
+|:----------|--------------:|:---------------------|
+| % with a sleep disorder | 41.44% | Lower |
+| % sleeping under 7 hours | 41.44% | Lower |
+| % with poor sleep quality | 31.28% | Lower |
+| % with high stress | 32.09% | Lower |
+
+### Recommendations for Further Analysis
+
+- **Collect more data,** such as work shifts, hours worked, sleep apnea and insomnia diagnosis dates, and diet.
+- **Increase the sample,** especially for obese participants (10 people), the 20 to 29 age group (19), and small occupation groups.
+- **Test causes properly.** This dataset cannot show whether weight, stress, or occupation causes sleep disorders. Follow-up studies or controlled comparisons would be needed.
+- **Check for repeated records** in the source data before using these results for decisions.
+
+### Caution
+
+These recommendations rest on associations in a single, small dataset with many repeated records. Use them as starting points for investigation and planning, not as proof of what works.
 ## Limitation 
 
+### Page 1: Overview
+
+The findings on the Overview page should be read with the following limitations in mind.
+
+### Summary
+
+**Table 12: Main Limitations and How They Were Handled**
+
+| Limitation | Why it matters | How it was handled |
+|:-----------|:---------------|:-------------------|
+| Association, not causation | Results cannot show that weight, stress, or occupation cause sleep disorders | Wording uses "associated with" and "linked to" |
+| Repeated records | 242 of 374 rows (65%) repeat another record's values apart from Person ID, which may overstate certainty | Records were kept and the issue is disclosed |
+| Small groups | Some percentages rest on very few people | Occupations under 5 people were grouped as "Others"; sample sizes are reported |
+| Overlapping factors | Age, BMI, occupation, and gender are intertwined in this sample | Supporting checks were run where possible, and results are not attributed to one factor |
+| Analyst-defined thresholds | Cut-offs such as 7+ for stress and quality are not clinical standards | Thresholds are documented in Table 4 |
+| Unknown data origin | The source and collection method are not verified | Results are described as applying to this sample only |
+
+### 1. Data Limitations
+
+- **Repeated records.** 242 of the 374 rows duplicate another row's values apart from Person ID. Because Person ID differs, they were treated as separate people, but if they are true duplicates, sample sizes and percentages would change.
+- **Unverified origin.** The narrow value ranges (for example stress 3 to 8, systolic 115 to 142) and the many repeated records suggest the data may be synthetic or heavily templated. The collection method is not documented.
+- **Small sample.** There are 374 participants across 10 occupations, 3 BMI categories, and 4 age groups, so many subgroups are small.
+- **Self-reported scores.** Sleep quality and stress are scores out of 10 whose measurement method is not stated. They are likely subjective, and different people may rate the same experience differently.
+- **Limited disorder detail.** Sleep disorder is recorded only as None, Insomnia, or Sleep Apnea. There is no information on severity, diagnosis method, or date.
+- **Assumption about blanks.** The 219 blank `Sleep Disorder` values were interpreted as "None". If some were simply unrecorded, the disorder rate is understated.
+- **BMI as categories.** BMI is available only as Normal Weight, Overweight, or Obese, so differences within a category cannot be examined.
+
+### 2. Sample Coverage
+
+- **Age range.** All participants are aged 27 to 59, so the results say nothing about younger or older adults. The "20-29" group actually covers ages 27 to 29 and has only 19 people.
+- **Gender and age imbalance.** There are no men aged 50 or over in the dataset, so gender and age effects cannot be separated for that group.
+- **Occupation mix.** Only 10 occupations are represented, and age groups differ in their occupation mix (for example, most doctors are aged 30 to 39 and most teachers 40 to 49).
+- **Very small groups.** Only 10 participants are obese, and "Others" contains 9 people (Manager 1, Scientist 4, Software Engineer 4). Percentages for these groups can change a lot with one additional person.
+- **Limited generalisation.** The sample is not shown to be representative of any wider population.
+
+### 3. Analytical Limitations
+
+- **No causal inference.** The data is a single snapshot, so the direction of relationships is unknown. Poor sleep could raise stress as easily as stress lowering sleep quality.
+- **Confounding.** Higher disorder rates in the older groups largely track a higher share of overweight people, and occupation overlaps with both. No single factor can be isolated with the methods used.
+- **No statistical testing.** Differences between groups were described, not tested for significance, so some may be due to chance, particularly in small groups.
+- **Correlation on rating scales.** The correlation (r = -0.90) is a linear measure applied to integer scores from 1 to 10. It shows that the two move together strongly, but it is sensitive to the limited range of values.
+- **Analyst-defined thresholds.** The cut-offs for high stress (7 or more) and good sleep quality (7 or more) were chosen from the scale and data distribution. A different cut-off would change the percentages. The 7-hour sleep threshold follows common guidance but is applied uniformly to everyone.
+- **Grouping decisions.** Merging Sales Representative into Salesperson and combining small occupations into "Others" hides differences within those groups. For example, Scientists (50%) and Software Engineers (25%) have different disorder rates, but they appear together.
+
+### 4. Dashboard Limitations
+
+- **Percentages hide group size.** A rate such as 36.84% for ages 20 to 29 is based on 19 people. Tooltips and the tables in the Results section give the sample sizes.
+- **Key insights are static text.** They describe all 374 people and do not update when filters are applied.
+- **Correlation under filters.** The correlation shown in the scatter plot title is recalculated for the selected group, so it becomes unreliable when a selection contains very few people.
+- **No trend line.** The scatter plot is coloured by disorder type, which prevents Power BI from adding a trend line, so the relationship is shown by the correlation coefficient and bubble pattern.
+
+### Implications
+
+Use the Overview results to identify patterns worth investigating, not to make firm conclusions about individuals or populations. The strongest patterns, such as BMI and disorder rates and stress and sleep quality, appear consistently across the page, which gives more confidence than any single small-group figure. They should still be confirmed with a larger, verified dataset and appropriate statistical testing.
 ## References
 
  
