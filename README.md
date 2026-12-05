@@ -401,7 +401,7 @@ The findings on the Overview page should be read with the following limitations 
 ### 1. Data Limitations
 
 - **Repeated records.** 242 of the 374 rows duplicate another row's values apart from Person ID. Because Person ID differs, they were treated as separate people, but if they are true duplicates, sample sizes and percentages would change.
-- **Unverified origin.** The narrow value ranges (for example stress 3 to 8, systolic 115 to 142) and the many repeated records suggest the data may be synthetic or heavily templated. The collection method is not documented.
+- **Unverified origin.** The narrow value ranges (for example, stress 3 to 8, systolic 115 to 142) and the many repeated records suggest the data may be synthetic or heavily templated. The collection method is not documented.
 - **Small sample.** There are 374 participants across 10 occupations, 3 BMI categories, and 4 age groups, so many subgroups are small.
 - **Self-reported scores.** Sleep quality and stress are scores out of 10 whose measurement method is not stated. They are likely subjective, and different people may rate the same experience differently.
 - **Limited disorder detail.** Sleep disorder is recorded only as None, Insomnia, or Sleep Apnea. There is no information on severity, diagnosis method, or date.
