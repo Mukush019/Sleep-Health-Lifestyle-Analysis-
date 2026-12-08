@@ -183,6 +183,7 @@ Because a boolean filter inside `CALCULATE` replaces a slicer on the same column
 - **Disorder rate by age group and by occupation:** bar charts of the disorder rate in each group. Occupations with fewer than 5 people are combined into "Others".
 - **Key insights panel:** a short summary of the main patterns.
 
+### Page 2: Lifestyle Drivers
 
 ## Results 
 
