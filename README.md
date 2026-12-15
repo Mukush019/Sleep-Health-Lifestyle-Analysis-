@@ -185,6 +185,13 @@ Because a boolean filter inside `CALCULATE` replaces a slicer on the same column
 
 ### Page 2: Lifestyle Drivers
 
+- **KPI cards:** average daily steps, average physical activity (minutes per day), average stress level, and average sleep quality.
+- **Daily Steps: Obese Group Lowest:** average daily steps by sleep disorder type and BMI category.
+- **Activity and Sleep Quality: A Weak Link Exists:** a bubble chart of sleep quality against physical activity, with each bubble a group of people coloured by BMI category.
+- **Most Active ≠ Leanest:** BMI mix by occupation, with average physical activity as a line and the overall average (59.17 minutes per day) as a reference line.
+- **Occupation Profile: Stress, Sleep Quality, Disorder Type:** counts by disorder type for each occupation, with average stress and average sleep quality as lines.
+- **Key insights panel:** a short summary of the main patterns.
+
 ## Results 
 
 ### Page 1: Overview Page
@@ -299,6 +306,122 @@ The strongest pattern in the dataset is between BMI category and sleep disorders
 - These are **associations**, not causes. Occupation, age, and BMI overlap in this sample.
 - Some groups are small (Others, obese, ages 20 to 29), so their percentages are less reliable.
 - The dataset contains many repeated records and narrow value ranges, so results describe this sample and may not generalise (see **Limitations**).
+
+## Results: Lifestyle Drivers Page
+
+<img width="1409" height="846" alt="image" src="https://github.com/user-attachments/assets/8882e5e2-331d-4499-8a6f-e9d7a9a4d2d6" />
+
+The Lifestyle Drivers page examines whether physical activity, daily steps, and stress relate to sleep outcomes, and how these differ by BMI and occupation. The findings describe associations in this dataset and do not establish cause.
+
+### Headline Findings
+
+**Table 11: Summary of Key Results**
+
+| Area | Result |
+|:-----|:-------|
+| Average lifestyle levels | 6,817 steps per day; 59.17 minutes of activity per day |
+| Daily steps | Similar for normal-weight (6,875) and overweight (6,966) people; far lower for obese people (3,350, only 10 people) |
+| Steps and sleep | Almost no relationship (correlation 0.02 with quality, -0.04 with duration) |
+| Activity and sleep quality | Weak positive link (correlation 0.19) |
+| Activity and BMI | Nurses are the most active (78.59 min/day) yet 90% are overweight and none are obese |
+| Stress by occupation | Salespeople have the highest stress (7.06) and lowest sleep quality (5.88); engineers have the lowest stress (3.89) and highest quality (8.41) |
+
+### 1. Average Lifestyle Levels
+
+- Participants average **6,817 steps per day** and **59.17 minutes** of physical activity per day.
+- Average stress is **5.39 out of 10** and average sleep quality is **7.31 out of 10**.
+
+### 2. Daily Steps by Sleep Disorder and BMI
+
+**Table 12: Average Daily Steps by BMI Category and Sleep Disorder**
+
+| BMI Category | Sleep Disorder | People | Avg Daily Steps |
+|:-------------|:---------------|-------:|----------------:|
+| Normal Weight | None | 200 | 6,904 |
+| Normal Weight | Insomnia | 9 | 6,344 |
+| Normal Weight | Sleep Apnea | 7 | 6,729 |
+| Overweight | None | 19 | 6,311 |
+| Overweight | Insomnia | 64 | 5,997 |
+| Overweight | Sleep Apnea | 65 | 8,111 |
+| Obese | Insomnia | 4 | 3,375 |
+| Obese | Sleep Apnea | 6 | 3,333 |
+
+- Average steps are similar for normal-weight (6,875) and overweight (6,966) people. **Obese people average far fewer steps (3,350)**, but there are only 10 of them.
+- By disorder type, average steps are 6,853 (no disorder), 5,901 (Insomnia), and 7,619 (Sleep Apnea).
+- Overweight people with Sleep Apnea have the highest average (8,111), but this group is dominated by occupations that are also physically active (see section 4).
+- Steps show **almost no relationship with sleep quality or duration** (supporting analysis).
+
+### 3. Physical Activity and Sleep Quality
+
+- Physical activity has a **weak positive association** with sleep quality (correlation 0.19 across all participants).
+- *Supporting analysis:* grouping people by activity shows only a small difference in average quality.
+
+**Table 13: Sleep Quality and Disorder Rate by Activity Band (supporting analysis)**
+
+| Activity band | People | Avg sleep quality | % with sleep disorder |
+|:--------------|-------:|------------------:|----------------------:|
+| Under 45 min/day | 82 | 7.01 | 22% |
+| 45 to 74 min/day | 154 | 7.23 | 45% |
+| 75 min/day and over | 138 | 7.59 | 49% |
+
+- Sleep quality rises by about half a point from the least to the most active band.
+- The most active band also has the **highest disorder rate**, which is largely explained by nurses (the most active occupation, with a very high Sleep Apnea rate).
+- Average activity is almost the same across BMI categories (about 58 for normal weight, 61 for overweight, 55 for obese), so activity does not separate BMI groups.
+
+### 4. Activity, BMI, and Occupation
+
+**Table 14: BMI Mix and Average Activity by Occupation**
+
+| Occupation | People | % Overweight or Obese | Avg Activity (min/day) |
+|:-----------|-------:|----------------------:|-----------------------:|
+| Nurse | 73 | 90% | 78.59 |
+| Lawyer | 47 | 9% | 70.43 |
+| Accountant | 37 | 16% | 58.11 |
+| Doctor | 71 | 6% | 55.35 |
+| Engineer | 63 | 5% | 51.86 |
+| Others* | 9 | 78% | 45.67 |
+| Teacher | 40 | 85% | 45.63 |
+| Salesperson | 34 | 100% | 44.12 |
+
+\*Others combines Manager, Scientist, and Software Engineer.
+
+- Only **Nurse and Lawyer** are clearly above the overall average of 59.17 minutes per day.
+- Nurses are the **most active** occupation yet **90% are overweight** (none are obese). Doctors have the most obese people (4).
+- Salespeople and teachers are the least active and almost entirely overweight or obese.
+- Doctors and engineers are only moderately active but about 95% are normal weight.
+- Activity therefore does not explain BMI differences by occupation.
+
+### 5. Occupation Profile: Stress, Sleep Quality, and Disorder Type
+
+**Table 15: Stress, Sleep Quality, and Disorder Rate by Occupation**
+
+| Occupation | Avg Stress | Avg Sleep Quality | % with Sleep Disorder | Most common disorder |
+|:-----------|-----------:|------------------:|----------------------:|:---------------------|
+| Salesperson | 7.06 | 5.88 | 94.12% | Insomnia |
+| Nurse | 5.55 | 7.37 | 87.67% | Sleep Apnea |
+| Teacher | 4.53 | 6.98 | 77.50% | Insomnia |
+| Others* | 6.33 | 5.89 | 33.33% | Mixed |
+| Accountant | 4.59 | 7.89 | 18.92% | Insomnia |
+| Lawyer | 5.06 | 7.89 | 10.64% | Mixed |
+| Doctor | 6.73 | 6.65 | 9.86% | Mixed |
+| Engineer | 3.89 | 8.41 | 9.52% | Mixed |
+
+- **Stress and sleep quality move in opposite directions** across occupations: salespeople have the highest stress and lowest quality, and engineers have the lowest stress and highest quality.
+- **The disorder type depends on the occupation.** 61 of the 78 Sleep Apnea cases are nurses (84% of nurses), and 56 of the 77 Insomnia cases are salespeople or teachers.
+- **Disorder rates do not follow stress closely.** Doctors have the second-highest stress (6.73) and low quality (6.65), yet only 9.86% have a disorder. Teachers have low stress (4.53) but a 77.50% disorder rate. Nurses have high quality (7.37) despite an 87.67% disorder rate.
+- Average sleep quality is lowest among people with Insomnia (6.53), then Sleep Apnea (7.21), and highest with no disorder (7.63), so the quality score reflects Insomnia more than Sleep Apnea (supporting analysis).
+
+### Interpretation
+
+- **Physical activity and daily steps show little relationship with sleep outcomes** in this dataset.
+- **Stress** lines up with sleep quality, and **body weight** lines up with sleep disorders, as on the Overview page.
+- Two routes appear: weight-related Sleep Apnea (nurses) and stress-related poor sleep and Insomnia (salespeople), with exceptions such as teachers.
+
+### Notes on Interpretation
+
+- These are **associations**, not causes. Occupation, BMI, and activity overlap in this sample.
+- Averages by occupation hide variation within each occupation, and some groups are small.
+
 ## Recomendation
 
 ### Page 1: Overview Page
@@ -307,7 +430,7 @@ The recommendations below follow from the Overview findings. They are based on a
 
 ### Summary of Recommendations
 
-**Table 11: Recommendations, Evidence, and Target Groups**
+**Table 16: Recommendations, Evidence, and Target Groups**
 
 | Priority | Recommendation | Evidence from the dashboard | Target group |
 |:--------:|:---------------|:----------------------------|:-------------|
@@ -380,6 +503,47 @@ Track these indicators over time, and compare them after any intervention:
 ### Caution
 
 These recommendations rest on associations in a single, small dataset with many repeated records. Use them as starting points for investigation and planning, not as proof of what works.
+
+## Recommendations: Lifestyle Drivers Page
+
+These recommendations follow from the Lifestyle Drivers findings. They are based on associations in a small sample and are not medical advice.
+
+**Table 17: Recommendations, Evidence, and Target Groups**
+
+| Priority | Recommendation | Evidence | Target group |
+|:--------:|:---------------|:---------|:-------------|
+| 1 | Focus sleep programmes on stress and body weight, not on steps or activity alone | Steps show almost no link with sleep; activity shows a weak link (0.19); stress goes with sleep quality | Programme designers |
+| 2 | Tailor support by occupation | Nurses mostly have Sleep Apnea; salespeople and teachers mostly have Insomnia | Nursing, sales, and teaching staff |
+| 3 | Reduce stress in high-stress roles | Salespeople average 7.06 stress and 5.88 sleep quality | Sales teams and managers |
+| 4 | Screen for Sleep Apnea in occupations with high overweight rates | 90% of nurses are overweight and have the highest Apnea rate | Nurses and employers |
+| 5 | Support activity for the obese group | Obese participants average 3,350 steps, against about 6,900 for others (10 people) | Obese individuals |
+| 6 | Collect richer lifestyle data | Activity and steps are recorded as rounded daily figures | Data owners |
+
+### 1. Do Not Rely on Steps or Activity Alone
+
+- Encourage activity for general health, but do not present steps or exercise minutes as a main fix for sleep disorders, because the data shows little link.
+- Combine activity advice with **stress reduction** and **weight management**, which show clearer links.
+
+### 2. Tailor by Occupation
+
+| Occupation | Pattern | Suggested focus |
+|:-----------|:--------|:----------------|
+| Nurse | Most active, 90% overweight, mostly Sleep Apnea | Apnea screening, weight support, review of shift patterns |
+| Salesperson | Highest stress, lowest sleep quality, mostly Insomnia | Workload and target pressure, stress management |
+| Teacher | Low reported stress but 77.50% disorder rate, mostly Insomnia | Review of work demands, sleep habits, and support access |
+
+### 3. Support the Obese Group
+
+- Obese participants take far fewer steps, but there are only 10 of them, so treat this as a signal to investigate in a larger sample.
+- Pair any activity programme with medical guidance.
+
+### 4. Improve Measurement
+
+- Record activity **type, intensity, and timing**, not only minutes.
+- Record **shift patterns, work hours, and sleep apnea or insomnia diagnosis details**.
+- Use a larger and verified sample.
+
+
 ## Limitation 
 
 ### Page 1: Overview
@@ -436,6 +600,54 @@ The findings on the Overview page should be read with the following limitations 
 ### Implications
 
 Use the Overview results to identify patterns worth investigating, not to make firm conclusions about individuals or populations. The strongest patterns, such as BMI and disorder rates and stress and sleep quality, appear consistently across the page, which gives more confidence than any single small-group figure. They should still be confirmed with a larger, verified dataset and appropriate statistical testing.
+
+## Limitations: Lifestyle Drivers Page
+
+**Table 18: Main Limitations and How They Were Handled**
+
+| Limitation | Why it matters | How it was handled |
+|:-----------|:---------------|:-------------------|
+| Rounded lifestyle values | About 91% of people share one of five step values (5,000 to 10,000) and one of five activity levels (30, 45, 60, 75, 90), which suggests rounded or templated data | Results are described as patterns, not precise measurements |
+| Averages by group | Group averages hide variation within groups | Group sizes are reported in the tables |
+| Small groups | Obese (10), and BMI and disorder cells of 4 to 9 people | Treated as indicative only |
+| Overlapping factors | BMI, occupation, activity, and stress overlap | No single factor is credited with an effect |
+| Association only | Cross-sectional data cannot show cause | Wording uses "linked to" and "associated with" |
+| Repeated records | 242 of 374 rows (65%) repeat another record's values apart from Person ID | Records were kept and the issue is disclosed |
+
+### 1. Measurement Limitations
+
+- **Unit and meaning.** Physical activity is interpreted as **minutes per day**, based on the dataset description. It does not say whether this is exercise, work activity, or both.
+- **No intensity or type.** All minutes are treated equally.
+- **Rounded values.** Steps and activity take very few distinct values, so averages move in large steps and small groups can swing widely.
+- **Self-reported scores.** Stress and sleep quality are ratings out of 10 whose measurement method is not stated.
+- **Limited disorder detail.** There is no severity, diagnosis method, or date.
+
+### 2. Sample Limitations
+
+- **Small sample and small cells.** There are 374 participants, and only 10 are obese. Several BMI and disorder combinations have between 4 and 9 people (for example, obese people with Insomnia: 4).
+- **Occupation-linked patterns.** Some results may reflect the occupations in the sample (for example nurses driving the high Sleep Apnea rate among the most active people) and not activity itself.
+- **Narrow age range.** All participants are aged 27 to 59.
+- **Unverified origin.** The narrow value ranges and repeated records suggest the data may be synthetic or templated, and the collection method is not documented.
+
+### 3. Analytical Limitations
+
+- **No causal inference.** A single snapshot cannot show whether stress, weight, or activity affects sleep or the reverse.
+- **Confounding.** Activity, BMI, occupation, and disorder type are tied together, so their effects cannot be separated here.
+- **Aggregated bubble chart.** Showing groups of people instead of individuals can make a relationship look stronger than it is. The individual-level correlation between activity and sleep quality is only 0.19.
+- **No statistical testing.** Group differences were described, not tested for significance.
+- **Analyst-defined bands.** The activity bands used in the supporting analysis (under 45, 45 to 74, 75 and over) are chosen from the data distribution and are not clinical standards.
+- **Grouped occupations.** "Others" combines Manager, Scientist, and Software Engineer (9 people), which hides differences within it.
+
+### 4. Dashboard Limitations
+
+- **Dense combination charts.** The occupation charts combine counts, averages, and reference lines on two scales, which can be hard to read.
+- **Static key insights.** They describe all 374 people and do not update with filters.
+- **Averages shown without spread.** Cards and line labels show means only, with no variation.
+
+### Implications
+
+Use the Lifestyle Drivers results to identify patterns worth investigating. The strongest signals (stress with sleep quality, weight with disorders) match the Overview page, while the weak links for steps and activity should not be over-interpreted. Confirm them with a larger verified dataset and appropriate statistical testing.
+
 ## References
 
  
