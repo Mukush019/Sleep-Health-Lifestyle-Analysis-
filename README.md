@@ -1,25 +1,32 @@
-# Sleep, Health, & Lifestyle Analytics: A Power BI Study of How Sleep Duration, Stress, Physical Activity, BMI, and Occupation Relate to Cardiovascular Health and Sleep Disorders
+# Sleep, Health, & Lifestyle Analytics: A Power BI Study of How Sleep Duration, Stress, Physical Activity, BMI, and Occupation Relate to Sleep Disorders and Cardiovascular Health.
 
-## Project Overview
+<details>
+ 
+<summary> <h2>Project Overview</h2> </summary>
 
 Sleep is central to physical and mental health. Poor sleep quality and sleep disorders such as insomnia and sleep apnea are common, and they are often linked to stress, inactivity, body weight, and demanding work. Sleep is closely tied to cardiovascular health, since irregular or insufficient sleep may affect blood pressure and heart rate. This project analyzes the `Sleep, Health and Lifestyle Dataset`, which has 374 individuals aged between 27 and 59 across different occupations. It examines how lifestyle, demographic, and clinical factors relate to sleep outcomes and cardiovascular indicators.
 
-### Objectives
 
-#### Primary Objective
+<h3>Objectives</h3>
+
+<h4>Primary Objective</h4>
 - To analyze how occupation, physical activity level, and daily steps are associated with sleep duration and sleep quality.
 
- #### Secondary Objective
+ <h4>Secondary Objective</h4>
  - To evaluate how sleep duration and sleep quality are associated with the prevalence of sleep disorders.
 
-#### Tertiary Objective
+<h4>Tertiary Objective</h4>
 - To examine the relationship between sleep disorders and cardiovascular/metabolic indicators such as heart rate, blood pressure, and BMI category.
 
-### Approach
+<h3>Approach</h3>
 
 The data is cleaned and modeled in Power BI using Power Query and DAX. This includes removing inconsistencies in the BMI category column and generating fact and dimension tables. The findings will be represented in an interactive dashboard.
 
-## Data Source
+</details>
+
+<details>
+
+<summary><h2>Data Source</h2></summary>
 
 The data was downloaded from Kaggle. It is available in both CSV and XLSX formats. [Click Here](https://l1nk.dev/yt5pt4j) to download the data in XLSX format. I will be using the same format in Power BI.
 
@@ -37,17 +44,25 @@ The columns available in this dataset are:-
 - `Blood Pressure` - has the systolic and diastolic numbers
 - `Heart Rate` - Number of times a resting heart beats, in beats per minute. Normal range: 60-100 
 - `Daily Steps` - The number of steps a person takes per day.
-- `Sleep Disorder`- The presence or absence of sleep disorder. (`None`, `Insomnia`, & `Sleep Apnea`)
+- `Sleep Disorder`- The presence or absence of a sleep disorder. (`None`, `Insomnia`, & `Sleep Apnea`)
 
-## Tools
+</details>
 
-This project's data cleaning, modeling, analysis, and visualization were done in **Microsoft Power BI Desktop `Version: 2.156.951.0 64-bit (July 2026)`**.
+<details>
 
-## Data Cleaning and Modeling
+<summary><h2>Tools</h2></summary>
+
+This project's data cleaning, modeling, analysis, and visualization were done in **Microsoft Power BI Desktop `Version: 2.156.951.0 64-bit (July 2026)`** ![Power BI](https://img.shields.io/badge/Power_BI-F2C811?logo=powerbi&logoColor=black).
+
+</details>
+
+<details>
+
+<summary><h2>Data Cleaning and Modeling</h2></summary>
 
 The data cleaning was done in the `Power Query Editor in Microsoft Power BI`. There were no changes in the raw data. All the steps were recorded and properly labeled in the ***Applied Steps*** panel, making the process **reproducible**. A summary of the data cleaning process is in Table 1. 
 
-|Table1: Issues Identified and Action Taken|
+|Table 1: Issues Identified and Action Taken|
 |----------------------------------|
 
 |**Column**|**Issue**|**Action**|**# of Rows Affected**|
@@ -56,7 +71,7 @@ The data cleaning was done in the `Power Query Editor in Microsoft Power BI`. Th
 |BMI Category|Inconsistency in *Normal Weight* and *Normal*|Standardize to Normal Weight|195|
 |Blood Pressure|Stored as text. *No aggregation or numerical analysis can be done*|Split the numbers based on `/` into `Systolic` and `Diastolic` whole numbers|374|
 
-### Data Modeling 
+<h3>Data Modeling</h3> 
 
 This step involves creating a *star schema*. I created one fact table and three dimension tables, commonly referred to as the **Lookup Tables**. The four tables and their contents are shown in the table below, Table2. 
 
@@ -82,17 +97,24 @@ The schema ended up as shown below. The Lookup Tables at the top and the fact ta
 
 <img width="1355" height="839" alt="image" src="https://github.com/user-attachments/assets/ab1003e3-daaf-4a9e-9050-3fa14ac00c37" />
 
-## EDA
+</details>
+
+<details>
+
+<summary><h2>EDA</h2></summary>
 
 Before building the dashboard, I explored the cleaned dataset to understand its structure, quality, and the main relationships between variables.
 
-### Dataset Overview
+<h3>Dataset Overview</h3>
 
-- 374 records and 13 columns (15 after splitting blood pressure into systolic and diastolic).
-- 185 female and 189 male participants, aged 27 to 59.
-- 10 occupations after merging Sales Representative into Salesperson, 3 BMI categories, and 3 sleep disorder outcomes (None, Insomnia, Sleep Apnea).
+- 374 **records** and 13 columns (15 after splitting blood pressure into systolic and diastolic).
+- 185 `female` and 189 `male` participants
+- `Age` 27 to 59.
+- 10 `occupations` after merging Sales Representative into Salesperson
+- 3 `BMI categories` (Normal Weight, Overweight, Obese)
+- 3 `sleep disorder` (None, Insomnia, Sleep Apnea).
 
-### Data Quality Checks
+<h3>Data Quality Checks</h3>
 Label inconsistencies and the blood pressure format were resolved during cleaning (see **Data Cleaning and Modeling**). Additional checks before analysis:
 
 |Table 3: Summary|
@@ -118,22 +140,28 @@ Label inconsistencies and the blood pressure format were resolved during cleanin
 | Systolic BP (mmHg) | 115 | 142 | 128.6 | 130 |
 | Diastolic BP (mmHg) | 75 | 95 | 84.7 | 85 |
 
-### Relationships Explored
+<h3>Relationships Explored</h3>
 
-Correlation with sleep quality: stress -0.90, heart rate -0.66, age +0.47, physical activity +0.19, daily steps +0.02, systolic BP -0.12, diastolic BP -0.11.
+- ***Correlation with sleep quality:*** stress -0.90, heart rate -0.66, age +0.47, physical activity +0.19, daily steps +0.02, systolic BP -0.12, diastolic BP -0.11.
 
-### Key Observations
+<h3>Key Observations</h3>
+
 - Stress is by far the strongest correlate of sleep quality and duration (-0.90 and -0.81).
-- Physical activity and daily steps show weak or no linear relationship with sleep.
+- Physical activity and daily steps show a weak relationship with sleep.
 - 41% of participants have a sleep disorder, and the rate varies sharply by BMI category and occupation.
 - Several groups are very small (Manager n=1, Scientist n=4, Software Engineer n=4), so their results should be treated cautiously.
 - The ranges are narrow (stress 3 to 8, systolic 115 to 142), and many rows repeat, which suggests the data may be synthetic or heavily templated.
 
-## Data Analysis
+</details>
 
-The analysis was carried out in Power BI using DAX measures and an interactive report of three pages: **Overview**, **Lifestyle Drivers**, and **Cardio Health**. Slicers for occupation, BMI category, and gender filter every KPI and chart, so each result can be examined for any subgroup.
+<details>
 
-### Analytical Approach
+<summary><h2>Data Analysis</h2></summary>
+
+The analysis was carried out in Power BI using DAX measures and an interactive report of three pages: **Overview**, **Lifestyle Drivers**, and **Cardio Health**. 
+Slicers for occupation, BMI category, and gender filter every KPI and chart, so each result can be examined for any subgroup.
+
+<h3>Analytical Approach</h3>
 
 1. **Define the outcomes:** sleep duration, sleep quality, sleep disorder (Insomnia or Sleep Apnea), and blood pressure.
 2. **Convert measures into shares:** thresholds turn numeric scores into proportions, such as the percentage of people sleeping under 7 hours.
@@ -141,9 +169,9 @@ The analysis was carried out in Power BI using DAX measures and an interactive r
 4. **Check relationships:** correlations and a scatter plot show how stress and other factors relate to sleep quality.
 5. **Count people consistently:** all counts come from the fact table, because the personal information dimension holds unique profiles and not one row per person.
 
-### Thresholds and Definitions
+<h3>Thresholds and Definitions</h3>
 
-**Table 5: Thresholds Used in the Analysis**
+|Table 5: Thresholds Used in the Analysis|
 |:--------|
 
 | Concept | Definition | Source |
@@ -156,9 +184,9 @@ The analysis was carried out in Power BI using DAX measures and an interactive r
 
 Analyst-defined thresholds are not clinical standards. They were chosen from the scale and the data distribution before looking at outcomes.
 
-### Key Measures
+<h3>Key Measures</h3>
 
-**Table 6: Main DAX Measures**
+|Table 6: Main DAX Measures|
 |:--------|
 
 | Measure | Purpose |
@@ -175,7 +203,7 @@ Analyst-defined thresholds are not clinical standards. They were chosen from the
 
 Because a boolean filter inside `CALCULATE` replaces a slicer on the same column, the BMI shares divide by `Total People (All BMI)`, so numerators and denominators stay consistent.
 
-### Page 1: Overview
+<h3>Page 1: Overview</h3>
 
 - **KPI cards:** average sleep duration, sleep quality, and stress, each with a share above or below its threshold, plus the share with no sleep disorder, split into Apnea and Insomnia.
 - **Disorder type by BMI category:** a 100% stacked column chart showing how disorder types are distributed within each BMI group.
@@ -183,7 +211,7 @@ Because a boolean filter inside `CALCULATE` replaces a slicer on the same column
 - **Disorder rate by age group and by occupation:** bar charts of the disorder rate in each group. Occupations with fewer than 5 people are combined into "Others".
 - **Key insights panel:** a short summary of the main patterns.
 
-### Page 2: Lifestyle Drivers
+<h3>Page 2: Lifestyle Drivers</h3>
 
 - **KPI cards:** average daily steps, average physical activity (minutes per day), average stress level, and average sleep quality.
 - **Daily Steps: Obese Group Lowest:** average daily steps by sleep disorder type and BMI category.
@@ -192,18 +220,23 @@ Because a boolean filter inside `CALCULATE` replaces a slicer on the same column
 - **Occupation Profile: Stress, Sleep Quality, Disorder Type:** counts by disorder type for each occupation, with average stress and average sleep quality as lines.
 - **Key insights panel:** a short summary of the main patterns.
 
-## Results 
+</details>
 
-### Page 1: Overview Page
+<details>
+
+<summary><h2>Results</h2></summary>
+ 
+<h3>Page 1: Overview Page</h3>
 
 <img width="1500" height="850" alt="Overview" src="https://github.com/user-attachments/assets/bb6a2102-da6f-432a-b7f1-7fed04782b52" />
 
 
 The Overview page summarises **sleep health** across all **374 participants**. The findings below describe associations in this dataset and do not establish cause.
 
-### Headline Findings
+<h4>Headline Findings</h4>
 
-**Table 7: Summary of Key Results**
+|Table 7: Summary of Key Results|
+|----------------------------------|
 
 | Area | Result |
 |:-----|:-------|
@@ -216,24 +249,25 @@ The Overview page summarises **sleep health** across all **374 participants**. T
 | Age | Disorder rate is 14% under 40 and 62% at 40 and over |
 | Occupation | Ranges from 94.12% (Salesperson) to 9.52% (Engineer) |
 
-### 1. Sleep Duration and Quality
+<h4>1. Sleep Duration and Quality</h4>
 
 - Participants sleep **7.13 hours** on average. **58.56%** sleep 7 hours or more and **41.44%** sleep less.
 - Average sleep quality is **7.31 out of 10**. **68.72%** report good quality (7 or more) and **31.28%** report poor quality (below 7).
 - *Supporting analysis:* Among people sleeping under 7 hours, about 70% have a sleep disorder, compared with 21% of those sleeping 7 hours or more.
 
-### 2. Prevalence of Sleep Disorders
+<h4>2. Prevalence of Sleep Disorders</h4>
 
 - **58.56%** of participants have no sleep disorder.
 - **41.44%** have one, split almost evenly between **Sleep Apnea (20.86%)** and **Insomnia (20.59%)**.
 
-### 3. BMI and Sleep Disorders
+<h4>3. BMI and Sleep Disorders</h4>
 
 <img width="570" height="285" alt="BMI category and sleep disorders" src="https://github.com/user-attachments/assets/69635461-3d2b-4119-b69e-e5a5f5395007" />
 
 The strongest pattern in the dataset is between BMI category and sleep disorders.
 
-**Table 8: Sleep Disorder Type by BMI Category**
+|Table 8: Sleep Disorder Type by BMI Category|
+|----------------------------------|
 
 | BMI Category | People | No Disorder | Sleep Apnea | Insomnia |
 |:-------------|-------:|------------:|------------:|---------:|
@@ -246,7 +280,7 @@ The strongest pattern in the dataset is between BMI category and sleep disorders
 - Sleep Apnea is the most common disorder among obese participants (60%).
 - Only 10 participants are obese, so the obese figures should be read cautiously.
 
-### 4. Stress and Sleep Quality
+<h4>4. Stress and Sleep Quality</h4>
 
 <img width="570" height="286" alt="Stress and Sleep Quality" src="https://github.com/user-attachments/assets/a3bd15fd-d565-420b-8298-1e23825f6c32" />
 
@@ -255,11 +289,12 @@ The strongest pattern in the dataset is between BMI category and sleep disorders
 - *Supporting analysis:* average sleep quality falls from about 9.0 at stress level 3 to about 5.9 at stress level 8.
 - Points on the scatter plot are coloured by disorder type, so the distribution of Insomnia, Sleep Apnea, and no disorder can be seen across the stress and quality range.
 
-### 5. Age
+<h4>5. Age</h4>
 
 <img width="570" height="330" alt="Sleep Disorder Rate by Age Group" src="https://github.com/user-attachments/assets/720e5167-a84c-49cb-966f-9d6ea7fc91eb" />
 
-**Table 9: Sleep Disorder Rate by Age Group**
+|Table 9: Sleep Disorder Rate by Age Group|
+|----------------------------------|
 
 | Age Group | People | % with Sleep Disorder |
 |:----------|-------:|----------------------:|
@@ -272,11 +307,12 @@ The strongest pattern in the dataset is between BMI category and sleep disorders
 - The 20 to 29 group has only 19 people, so its rate is less reliable.
 - *Supporting analysis:* among normal-weight people, the rate is about 7% at any age, so the higher rate after 40 largely reflects body weight. The share of overweight or obese people rises from about 9% at 30 to 39 to about 68% at 40 to 49.
 
-### 6. Occupation
+<h4>6. Occupation</h4>
 
 <img width="570" height="325" alt="Sleep Disorder Rate by Occupation" src="https://github.com/user-attachments/assets/7fdc754f-3228-418c-8ccf-ac71c6f719df" />
 
-**Table 10: Sleep Disorder Rate by Occupation**
+|Table 10: Sleep Disorder Rate by Occupation|
+|----------------------------------|
 
 | Occupation | People | % with Sleep Disorder |
 |:-----------|-------:|----------------------:|
@@ -295,27 +331,28 @@ The strongest pattern in the dataset is between BMI category and sleep disorders
 - Engineers, doctors, and lawyers have the lowest rates, all around 10%.
 - The disorder type differs by occupation: most nurses with a disorder have Sleep Apnea, while most salespeople and teachers with a disorder have Insomnia.
 
-### Interpretation
+<h3>Interpretation</h3>
 
 - **Body weight** is the clearest marker of sleep disorders, especially Sleep Apnea.
 - **Stress** is the clearest marker of lower sleep quality.
 - The occupations with the highest disorder rates are also those with the highest share of overweight participants, which is consistent with the BMI finding.
 
-### Notes on Interpretation
+<h3>Notes on Interpretation</h3>
 
 - These are **associations**, not causes. Occupation, age, and BMI overlap in this sample.
 - Some groups are small (Others, obese, ages 20 to 29), so their percentages are less reliable.
 - The dataset contains many repeated records and narrow value ranges, so results describe this sample and may not generalise (see **Limitations**).
 
-## Results: Lifestyle Drivers Page
+<h3>Page 2: Lifestyle Drivers</h3>
 
-<img width="1409" height="846" alt="image" src="https://github.com/user-attachments/assets/8882e5e2-331d-4499-8a6f-e9d7a9a4d2d6" />
+<img width="1500" height="850" alt="image" src="https://github.com/user-attachments/assets/8882e5e2-331d-4499-8a6f-e9d7a9a4d2d6" />
 
 The Lifestyle Drivers page examines whether physical activity, daily steps, and stress relate to sleep outcomes, and how these differ by BMI and occupation. The findings describe associations in this dataset and do not establish cause.
 
-### Headline Findings
+<h4>Headline Findings</h4>
 
-**Table 11: Summary of Key Results**
+|Table 11: Summary of Key Results|
+|----------------------------------|
 
 | Area | Result |
 |:-----|:-------|
@@ -326,14 +363,15 @@ The Lifestyle Drivers page examines whether physical activity, daily steps, and 
 | Activity and BMI | Nurses are the most active (78.59 min/day) yet 90% are overweight and none are obese |
 | Stress by occupation | Salespeople have the highest stress (7.06) and lowest sleep quality (5.88); engineers have the lowest stress (3.89) and highest quality (8.41) |
 
-### 1. Average Lifestyle Levels
+<h4>1. Average Lifestyle Levels</h4>
 
 - Participants average **6,817 steps per day** and **59.17 minutes** of physical activity per day.
 - Average stress is **5.39 out of 10** and average sleep quality is **7.31 out of 10**.
 
-### 2. Daily Steps by Sleep Disorder and BMI
+<h4>2. Daily Steps by Sleep Disorder and BMI</h4>
 
-**Table 12: Average Daily Steps by BMI Category and Sleep Disorder**
+|Table 12: Average Daily Steps by BMI Category and Sleep Disorder|
+|----------------------------------------------------------------|
 
 | BMI Category | Sleep Disorder | People | Avg Daily Steps |
 |:-------------|:---------------|-------:|----------------:|
@@ -351,12 +389,13 @@ The Lifestyle Drivers page examines whether physical activity, daily steps, and 
 - Overweight people with Sleep Apnea have the highest average (8,111), but this group is dominated by occupations that are also physically active (see section 4).
 - Steps show **almost no relationship with sleep quality or duration** (supporting analysis).
 
-### 3. Physical Activity and Sleep Quality
+<h4>3. Physical Activity and Sleep Quality</h4>
 
 - Physical activity has a **weak positive association** with sleep quality (correlation 0.19 across all participants).
 - *Supporting analysis:* grouping people by activity shows only a small difference in average quality.
 
-**Table 13: Sleep Quality and Disorder Rate by Activity Band (supporting analysis)**
+|Table 13: Sleep Quality and Disorder Rate by Activity Band (supporting analysis)|
+|--------------------------------------------------------------------------------|
 
 | Activity band | People | Avg sleep quality | % with sleep disorder |
 |:--------------|-------:|------------------:|----------------------:|
@@ -368,9 +407,10 @@ The Lifestyle Drivers page examines whether physical activity, daily steps, and 
 - The most active band also has the **highest disorder rate**, which is largely explained by nurses (the most active occupation, with a very high Sleep Apnea rate).
 - Average activity is almost the same across BMI categories (about 58 for normal weight, 61 for overweight, 55 for obese), so activity does not separate BMI groups.
 
-### 4. Activity, BMI, and Occupation
+<h4>4. Activity, BMI, and Occupation</h4>
 
-**Table 14: BMI Mix and Average Activity by Occupation**
+|Table 14: BMI Mix and Average Activity by Occupation|
+|----------------------------------------------------|
 
 | Occupation | People | % Overweight or Obese | Avg Activity (min/day) |
 |:-----------|-------:|----------------------:|-----------------------:|
@@ -391,9 +431,10 @@ The Lifestyle Drivers page examines whether physical activity, daily steps, and 
 - Doctors and engineers are only moderately active but about 95% are normal weight.
 - Activity therefore does not explain BMI differences by occupation.
 
-### 5. Occupation Profile: Stress, Sleep Quality, and Disorder Type
+<h4>5. Occupation Profile: Stress, Sleep Quality, and Disorder Type</h4>
 
-**Table 15: Stress, Sleep Quality, and Disorder Rate by Occupation**
+|Table 15: Stress, Sleep Quality, and Disorder Rate by Occupation|
+|----------------------------------------------------------------|
 
 | Occupation | Avg Stress | Avg Sleep Quality | % with Sleep Disorder | Most common disorder |
 |:-----------|-----------:|------------------:|----------------------:|:---------------------|
@@ -411,26 +452,31 @@ The Lifestyle Drivers page examines whether physical activity, daily steps, and 
 - **Disorder rates do not follow stress closely.** Doctors have the second-highest stress (6.73) and low quality (6.65), yet only 9.86% have a disorder. Teachers have low stress (4.53) but a 77.50% disorder rate. Nurses have high quality (7.37) despite an 87.67% disorder rate.
 - Average sleep quality is lowest among people with Insomnia (6.53), then Sleep Apnea (7.21), and highest with no disorder (7.63), so the quality score reflects Insomnia more than Sleep Apnea (supporting analysis).
 
-### Interpretation
+<h3>Interpretation</h3>
 
 - **Physical activity and daily steps show little relationship with sleep outcomes** in this dataset.
 - **Stress** lines up with sleep quality, and **body weight** lines up with sleep disorders, as on the Overview page.
 - Two routes appear: weight-related Sleep Apnea (nurses) and stress-related poor sleep and Insomnia (salespeople), with exceptions such as teachers.
 
-### Notes on Interpretation
+<h3>Notes on Interpretation</h3>
 
 - These are **associations**, not causes. Occupation, BMI, and activity overlap in this sample.
 - Averages by occupation hide variation within each occupation, and some groups are small.
 
-## Recomendation
+</details>
 
-### Page 1: Overview Page
+<details>
 
-The recommendations below follow from the Overview findings. They are based on associations in a small sample and are intended to guide screening, programme design, and further analysis. They are not medical advice, and individuals with sleep concerns should consult a healthcare professional.
+<summary><h2>Recomendation</h2></summary>
 
-### Summary of Recommendations
+<h3>Page 1: Overview Page</h3>
 
-**Table 16: Recommendations, Evidence, and Target Groups**
+The recommendations below follow from the Overview findings. They are based on associations in a small sample and are intended to guide screening, programme design, and further analysis. **They are not medical advice**, and individuals with sleep concerns should consult a healthcare professional.
+
+<h4>Summary of Recommendations</h4>
+
+|Table 16: Recommendations, Evidence, and Target Groups|
+|------------------------------------------------------|
 
 | Priority | Recommendation | Evidence from the dashboard | Target group |
 |:--------:|:---------------|:----------------------------|:-------------|
@@ -441,7 +487,7 @@ The recommendations below follow from the Overview findings. They are based on a
 | 5 | Begin routine sleep health checks from age 40 | Disorder rate is about 60% to 64% from age 40, against 10.56% at 30 to 39 | People aged 40 and over |
 | 6 | Track the dashboard KPIs regularly | The dashboard summarises duration, quality, stress, and disorder rates | Programme owners and analysts |
 
-### 1. Prioritise Screening Linked to Body Weight
+<h4>1. Prioritise Screening Linked to Body Weight</h4>
 
 BMI category shows the strongest association with sleep disorders in the dataset.
 
@@ -449,7 +495,7 @@ BMI category shows the strongest association with sleep disorders in the dataset
 - Combine screening with **weight management support**, as weight appears to be the main factor behind the higher disorder rates in the older age groups.
 - Use BMI as a first-level indicator for deciding who to refer, since it is simple to measure.
 
-### 2. Address Stress to Improve Sleep Quality
+<h4>2. Address Stress to Improve Sleep Quality</h4>
 
 Stress is the factor most closely linked to lower sleep quality.
 
@@ -457,7 +503,7 @@ Stress is the factor most closely linked to lower sleep quality.
 - Give priority to **high-stress groups**. About one third of participants report high stress (7 or more out of 10).
 - For people with **Insomnia**, encourage evidence-based approaches such as cognitive behavioural therapy for insomnia, delivered through a professional.
 
-### 3. Target Occupations with the Highest Disorder Rates
+<h4>3. Target Occupations with the Highest Disorder Rates</h4>
 
 The rate of sleep disorders varies widely by occupation, so programmes should be targeted instead of general.
 
@@ -470,19 +516,19 @@ The rate of sleep disorders varies widely by occupation, so programmes should be
 - Engineers, doctors, and lawyers show low rates (about 10%). They need only general awareness, unless other data suggests otherwise.
 - Share findings with employers or programme managers in the highest-rate occupations.
 
-### 4. Promote Adequate Sleep Duration
+<h4>4. Promote Adequate Sleep Duration</h4>
 
 - Encourage adults to aim for **at least 7 hours** of sleep, since 41.44% of participants fall short.
 - Combine this with sleep hygiene guidance, such as regular sleep times and limiting screens before bed.
 - Prioritise short sleepers, who also show a higher share of sleep disorders (supporting analysis).
 
-### 5. Start Sleep Health Checks from Age 40
+<h4>5. Start Sleep Health Checks from Age 40</h4>
 
 - The disorder rate rises sharply from age 40, so **routine sleep checks from 40** are a sensible threshold.
 - Because body weight explains much of the age difference, pair these checks with weight and cardiovascular screening.
 - Younger adults with a high BMI or high stress should not wait until 40.
 
-### 6. Monitor with the Dashboard
+<h4>6. Monitor with the Dashboard</h4>
 
 Track these indicators over time, and compare them after any intervention:
 
@@ -493,22 +539,23 @@ Track these indicators over time, and compare them after any intervention:
 | % with poor sleep quality | 31.28% | Lower |
 | % with high stress | 32.09% | Lower |
 
-### Recommendations for Further Analysis
+<h3>Recommendations for Further Analysis</h3>
 
 - **Collect more data,** such as work shifts, hours worked, sleep apnea and insomnia diagnosis dates, and diet.
 - **Increase the sample,** especially for obese participants (10 people), the 20 to 29 age group (19), and small occupation groups.
 - **Test causes properly.** This dataset cannot show whether weight, stress, or occupation causes sleep disorders. Follow-up studies or controlled comparisons would be needed.
 - **Check for repeated records** in the source data before using these results for decisions.
 
-### Caution
+<h3>Caution</h3>
 
 These recommendations rest on associations in a single, small dataset with many repeated records. Use them as starting points for investigation and planning, not as proof of what works.
 
-## Recommendations: Lifestyle Drivers Page
+<h3>Page 2: Lifestyle Drivers Page</h3>
 
 These recommendations follow from the Lifestyle Drivers findings. They are based on associations in a small sample and are not medical advice.
 
-**Table 17: Recommendations, Evidence, and Target Groups**
+|Table 19: Recommendations, Evidence, and Target Groups|
+|------------------------------------------------------|
 
 | Priority | Recommendation | Evidence | Target group |
 |:--------:|:---------------|:---------|:-------------|
@@ -519,12 +566,12 @@ These recommendations follow from the Lifestyle Drivers findings. They are based
 | 5 | Support activity for the obese group | Obese participants average 3,350 steps, against about 6,900 for others (10 people) | Obese individuals |
 | 6 | Collect richer lifestyle data | Activity and steps are recorded as rounded daily figures | Data owners |
 
-### 1. Do Not Rely on Steps or Activity Alone
+<h4>1. Do Not Rely on Steps or Activity Alone</h4>
 
 - Encourage activity for general health, but do not present steps or exercise minutes as a main fix for sleep disorders, because the data shows little link.
 - Combine activity advice with **stress reduction** and **weight management**, which show clearer links.
 
-### 2. Tailor by Occupation
+<h4>2. Tailor by Occupation</h4>
 
 | Occupation | Pattern | Suggested focus |
 |:-----------|:--------|:----------------|
@@ -532,27 +579,31 @@ These recommendations follow from the Lifestyle Drivers findings. They are based
 | Salesperson | Highest stress, lowest sleep quality, mostly Insomnia | Workload and target pressure, stress management |
 | Teacher | Low reported stress but 77.50% disorder rate, mostly Insomnia | Review of work demands, sleep habits, and support access |
 
-### 3. Support the Obese Group
+<h4>3. Support the Obese Group</h4>
 
 - Obese participants take far fewer steps, but there are only 10 of them, so treat this as a signal to investigate in a larger sample.
 - Pair any activity programme with medical guidance.
 
-### 4. Improve Measurement
+<h4>4. Improve Measurement</h4>
 
 - Record activity **type, intensity, and timing**, not only minutes.
 - Record **shift patterns, work hours, and sleep apnea or insomnia diagnosis details**.
 - Use a larger and verified sample.
 
+</details>
 
-## Limitation 
+<details>
 
-### Page 1: Overview
+<summary><h2>Limitation</h2></summary>
+
+<h3>Page 1: Overview</h3>
 
 The findings on the Overview page should be read with the following limitations in mind.
 
-### Summary
+<h4>Summary</h4>
 
-**Table 12: Main Limitations and How They Were Handled**
+|Table 12: Main Limitations and How They Were Handled|
+|----------------------------------------------------|
 
 | Limitation | Why it matters | How it was handled |
 |:-----------|:---------------|:-------------------|
@@ -563,7 +614,7 @@ The findings on the Overview page should be read with the following limitations 
 | Analyst-defined thresholds | Cut-offs such as 7+ for stress and quality are not clinical standards | Thresholds are documented in Table 4 |
 | Unknown data origin | The source and collection method are not verified | Results are described as applying to this sample only |
 
-### 1. Data Limitations
+<h4>1. Data Limitations</h4>
 
 - **Repeated records.** 242 of the 374 rows duplicate another row's values apart from Person ID. Because Person ID differs, they were treated as separate people, but if they are true duplicates, sample sizes and percentages would change.
 - **Unverified origin.** The narrow value ranges (for example, stress 3 to 8, systolic 115 to 142) and the many repeated records suggest the data may be synthetic or heavily templated. The collection method is not documented.
@@ -573,7 +624,7 @@ The findings on the Overview page should be read with the following limitations 
 - **Assumption about blanks.** The 219 blank `Sleep Disorder` values were interpreted as "None". If some were simply unrecorded, the disorder rate is understated.
 - **BMI as categories.** BMI is available only as Normal Weight, Overweight, or Obese, so differences within a category cannot be examined.
 
-### 2. Sample Coverage
+<h4>2. Sample Coverage</h4>
 
 - **Age range.** All participants are aged 27 to 59, so the results say nothing about younger or older adults. The "20-29" group actually covers ages 27 to 29 and has only 19 people.
 - **Gender and age imbalance.** There are no men aged 50 or over in the dataset, so gender and age effects cannot be separated for that group.
@@ -581,7 +632,7 @@ The findings on the Overview page should be read with the following limitations 
 - **Very small groups.** Only 10 participants are obese, and "Others" contains 9 people (Manager 1, Scientist 4, Software Engineer 4). Percentages for these groups can change a lot with one additional person.
 - **Limited generalisation.** The sample is not shown to be representative of any wider population.
 
-### 3. Analytical Limitations
+<h4>3. Analytical Limitations</h4>
 
 - **No causal inference.** The data is a single snapshot, so the direction of relationships is unknown. Poor sleep could raise stress as easily as stress lowering sleep quality.
 - **Confounding.** Higher disorder rates in the older groups largely track a higher share of overweight people, and occupation overlaps with both. No single factor can be isolated with the methods used.
@@ -590,20 +641,21 @@ The findings on the Overview page should be read with the following limitations 
 - **Analyst-defined thresholds.** The cut-offs for high stress (7 or more) and good sleep quality (7 or more) were chosen from the scale and data distribution. A different cut-off would change the percentages. The 7-hour sleep threshold follows common guidance but is applied uniformly to everyone.
 - **Grouping decisions.** Merging Sales Representative into Salesperson and combining small occupations into "Others" hides differences within those groups. For example, Scientists (50%) and Software Engineers (25%) have different disorder rates, but they appear together.
 
-### 4. Dashboard Limitations
+<h4>4. Dashboard Limitations</h4>
 
 - **Percentages hide group size.** A rate such as 36.84% for ages 20 to 29 is based on 19 people. Tooltips and the tables in the Results section give the sample sizes.
 - **Key insights are static text.** They describe all 374 people and do not update when filters are applied.
 - **Correlation under filters.** The correlation shown in the scatter plot title is recalculated for the selected group, so it becomes unreliable when a selection contains very few people.
 - **No trend line.** The scatter plot is coloured by disorder type, which prevents Power BI from adding a trend line, so the relationship is shown by the correlation coefficient and bubble pattern.
 
-### Implications
+<h3>Implications</h3>
 
 Use the Overview results to identify patterns worth investigating, not to make firm conclusions about individuals or populations. The strongest patterns, such as BMI and disorder rates and stress and sleep quality, appear consistently across the page, which gives more confidence than any single small-group figure. They should still be confirmed with a larger, verified dataset and appropriate statistical testing.
 
-## Limitations: Lifestyle Drivers Page
+<h3>Part 2: Lifestyle Drivers</h3>
 
-**Table 18: Main Limitations and How They Were Handled**
+|Table 18: Main Limitations and How They Were Handled|
+|----------------------------------------------------|
 
 | Limitation | Why it matters | How it was handled |
 |:-----------|:---------------|:-------------------|
@@ -614,7 +666,7 @@ Use the Overview results to identify patterns worth investigating, not to make f
 | Association only | Cross-sectional data cannot show cause | Wording uses "linked to" and "associated with" |
 | Repeated records | 242 of 374 rows (65%) repeat another record's values apart from Person ID | Records were kept and the issue is disclosed |
 
-### 1. Measurement Limitations
+<h4>1. Measurement Limitations</h4>
 
 - **Unit and meaning.** Physical activity is interpreted as **minutes per day**, based on the dataset description. It does not say whether this is exercise, work activity, or both.
 - **No intensity or type.** All minutes are treated equally.
@@ -622,14 +674,14 @@ Use the Overview results to identify patterns worth investigating, not to make f
 - **Self-reported scores.** Stress and sleep quality are ratings out of 10 whose measurement method is not stated.
 - **Limited disorder detail.** There is no severity, diagnosis method, or date.
 
-### 2. Sample Limitations
+<h4>2. Sample Limitations</h4>
 
 - **Small sample and small cells.** There are 374 participants, and only 10 are obese. Several BMI and disorder combinations have between 4 and 9 people (for example, obese people with Insomnia: 4).
 - **Occupation-linked patterns.** Some results may reflect the occupations in the sample (for example nurses driving the high Sleep Apnea rate among the most active people) and not activity itself.
 - **Narrow age range.** All participants are aged 27 to 59.
 - **Unverified origin.** The narrow value ranges and repeated records suggest the data may be synthetic or templated, and the collection method is not documented.
 
-### 3. Analytical Limitations
+<h4>3. Analytical Limitations</h4>
 
 - **No causal inference.** A single snapshot cannot show whether stress, weight, or activity affects sleep or the reverse.
 - **Confounding.** Activity, BMI, occupation, and disorder type are tied together, so their effects cannot be separated here.
@@ -638,16 +690,21 @@ Use the Overview results to identify patterns worth investigating, not to make f
 - **Analyst-defined bands.** The activity bands used in the supporting analysis (under 45, 45 to 74, 75 and over) are chosen from the data distribution and are not clinical standards.
 - **Grouped occupations.** "Others" combines Manager, Scientist, and Software Engineer (9 people), which hides differences within it.
 
-### 4. Dashboard Limitations
+<h4>4. Dashboard Limitations</h4>
 
 - **Dense combination charts.** The occupation charts combine counts, averages, and reference lines on two scales, which can be hard to read.
 - **Static key insights.** They describe all 374 people and do not update with filters.
 - **Averages shown without spread.** Cards and line labels show means only, with no variation.
 
-### Implications
+<h3>Implications</h3>
 
 Use the Lifestyle Drivers results to identify patterns worth investigating. The strongest signals (stress with sleep quality, weight with disorders) match the Overview page, while the weak links for steps and activity should not be over-interpreted. Confirm them with a larger verified dataset and appropriate statistical testing.
 
-## References
+</details>
 
+<details>
+ 
+<summary><h2>References</h2></summary>
+
+</details>
  
